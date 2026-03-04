@@ -37,12 +37,17 @@ async function sendTextMessage(remoteJid, text) {
 app.post('/webhook', async (req, res) => {
   const payload = req.body;
 
+  // Log para ver exatamente o que está chegando da Evolution API
+  console.log('--- Novo Evento Recebido ---');
+  console.log('Evento:', payload.event);
+  console.log('Payload completo:', JSON.stringify(payload, null, 2));
+
   // Verifica se é um evento de mensagem recebida
   if (payload.event === 'messages.upsert' && !payload.data.key.fromMe) {
     const remoteJid = payload.data.key.remoteJid;
-    const messageContent = payload.data.message?.conversation || 
-                           payload.data.message?.extendedTextMessage?.text || 
-                           "";
+    const messageContent = payload.data.message?.conversation ||
+      payload.data.message?.extendedTextMessage?.text ||
+      "";
 
     console.log(`Mensagem recebida de ${remoteJid}: ${messageContent}`);
 
@@ -62,7 +67,7 @@ app.post('/webhook', async (req, res) => {
 });
 
 app.get('/', (req, res) => {
-    res.send('Servidor de Automação Evolution API está rodando! 🚀');
+  res.send('Servidor de Automação Evolution API está rodando! 🚀');
 });
 
 app.listen(PORT, () => {
